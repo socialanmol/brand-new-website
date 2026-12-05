@@ -16,6 +16,36 @@ type NavLeaf  = { kind: 'leaf'; label: string; to: string };
 type NavDrop  = { kind: 'drop'; label: string; items: DropItem[]; wide?: boolean };
 type NavEntry = NavLeaf | NavDrop;
 
+/** Same WhatsApp number the site already publishes. Channel invites can replace this URL. */
+const WHATSAPP_CHANNEL_URL = "https://wa.me/919986011100";
+
+function WhatsAppChannelBox({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <a
+      href={WHATSAPP_CHANNEL_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onNavigate}
+      style={{
+        display: "block",
+        background: "#fff",
+        color: "#091540",
+        borderRadius: 12,
+        padding: "12px 14px",
+        textDecoration: "none",
+        boxShadow: "0 12px 28px rgba(9,21,64,.22)",
+      }}
+    >
+      <span style={{ display: "block", fontFamily: "var(--fs)", fontSize: 11, fontWeight: 800, letterSpacing: ".12em", textTransform: "uppercase", color: "#128C7E" }}>
+        WhatsApp Channel
+      </span>
+      <span style={{ display: "block", marginTop: 4, fontFamily: "var(--fs)", fontSize: 13, fontWeight: 700, lineHeight: 1.35 }}>
+        Join the channel for updates from MyAnmol.
+      </span>
+    </a>
+  );
+}
+
 /* ─── NAV DATA ───────────────────────────────────────────────────────────────── */
 
 const NAV: NavEntry[] = [
@@ -573,6 +603,7 @@ export default function Header({ onGetStarted }: { onGetStarted: () => void }) {
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 4);
+    h();
     window.addEventListener('scroll', h, { passive: true });
     return () => window.removeEventListener('scroll', h);
   }, []);
@@ -743,13 +774,20 @@ export default function Header({ onGetStarted }: { onGetStarted: () => void }) {
               onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,.72)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,.15)'; }}>
               Contact Us
             </Link>
-            <Link to="/investment-services"
-              className="hidden lg:inline-flex"
-              style={{ fontFamily: 'var(--fs)', fontSize: 12.5, fontWeight: 700, color: 'rgba(255,255,255,.72)', padding: '6px 12px', borderRadius: 7, border: '1px solid rgba(255,255,255,.15)', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'all .15s' }}
-              onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'rgba(255,255,255,.35)'; }}
-              onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,.72)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,.15)'; }}>
-              View Portfolio
-            </Link>
+            <div className="hidden lg:block" style={{ position: 'relative' }}>
+              <Link to="/investment-services"
+                className="inline-flex"
+                style={{ fontFamily: 'var(--fs)', fontSize: 12.5, fontWeight: 700, color: 'rgba(255,255,255,.72)', padding: '6px 12px', borderRadius: 7, border: '1px solid rgba(255,255,255,.15)', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'all .15s' }}
+                onMouseEnter={e => { e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'rgba(255,255,255,.35)'; }}
+                onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,.72)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,.15)'; }}>
+                View Portfolio
+              </Link>
+              {!scrolled && (
+                <div style={{ position: 'absolute', top: 'calc(100% + 10px)', right: 0, width: 230, zIndex: 640 }}>
+                  <WhatsAppChannelBox />
+                </div>
+              )}
+            </div>
             <button
               onClick={onGetStarted}
               className="hidden lg:inline-flex"
@@ -792,6 +830,7 @@ export default function Header({ onGetStarted }: { onGetStarted: () => void }) {
                 style={{ fontFamily: 'var(--fs)', fontSize: 14.5, fontWeight: 700, color: '#fff', padding: '13px', borderRadius: 10, border: '1px solid rgba(255,255,255,.18)', textAlign: 'center', textDecoration: 'none' }}>
                 View Portfolio
               </Link>
+              <WhatsAppChannelBox onNavigate={() => setMobileOpen(false)} />
               <button onClick={() => { setMobileOpen(false); onGetStarted(); }}
                 style={{ fontFamily: 'var(--fs)', fontSize: 14.5, fontWeight: 800, color: '#091540', background: '#8DC63F', padding: '13px', borderRadius: 10, border: 'none', cursor: 'pointer' }}>
                 Get Started
