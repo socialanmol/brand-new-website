@@ -1,4 +1,5 @@
 import { SAMPLE_GOOGLE_REVIEWS } from "../../../data/googleReviews.ts";
+import { isTeamReviewer } from "../../../data/teamReviewers.ts";
 
 export const revalidate = 3600; // refresh from Google at most once an hour
 
@@ -39,7 +40,8 @@ export async function GET() {
       text: r.text?.text ?? "",
       timeAgo: r.relativePublishTimeDescription ?? "",
     }))
-    .sort((a, b) => b.rating - a.rating) // highest-rated first
+    .filter((review) => !isTeamReviewer(review.author))
+    .sort((a, b) => b.rating - a.rating)
     .slice(0, 5);
 
   return Response.json({
