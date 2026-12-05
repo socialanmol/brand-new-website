@@ -7,6 +7,26 @@ interface BookingModalProps {
   onClose: () => void;
 }
 
+/** 45-minute windows across the published 6:00 AM–10:00 PM booking day. */
+const REVIEW_TIME_SLOTS = [
+  "06:00 AM - 06:45 AM",
+  "07:00 AM - 07:45 AM (Early Bird)",
+  "08:00 AM - 08:45 AM",
+  "09:00 AM - 09:45 AM",
+  "10:00 AM - 10:45 AM (Morning)",
+  "11:00 AM - 11:45 AM",
+  "12:00 PM - 12:45 PM",
+  "01:00 PM - 01:45 PM (Lunch Window)",
+  "02:00 PM - 02:45 PM",
+  "03:00 PM - 03:45 PM",
+  "04:00 PM - 04:45 PM (Afternoon)",
+  "05:00 PM - 05:45 PM",
+  "06:00 PM - 06:45 PM",
+  "07:00 PM - 07:45 PM (Evening)",
+  "08:00 PM - 08:45 PM",
+  "09:00 PM - 09:45 PM (Post Dinner)",
+];
+
 export function BookingModal({ isOpen, onClose }: BookingModalProps) {
   const [timeZone, setTimeZone] = useState("Detecting your time zone…");
   const [mode, setMode] = useState<"online" | "office">("online");
@@ -223,12 +243,9 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                     onChange={(e) => setForm({ ...form, timeSlot: e.target.value })}
                     className="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-[#1A3B9F] focus:outline-none transition-all"
                   >
-                    <option>07:00 AM - 07:45 AM (Early Bird)</option>
-                    <option>10:00 AM - 10:45 AM (Morning)</option>
-                    <option>01:00 PM - 01:45 PM (Lunch Window)</option>
-                    <option>04:00 PM - 04:45 PM (Afternoon)</option>
-                    <option>07:00 PM - 07:45 PM (Evening)</option>
-                    <option>09:00 PM - 09:45 PM (Post Dinner)</option>
+                    {REVIEW_TIME_SLOTS.map((slot) => (
+                      <option key={slot}>{slot}</option>
+                    ))}
                   </select>
                 </div>
               </div>
