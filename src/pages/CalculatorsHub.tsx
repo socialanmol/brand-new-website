@@ -185,6 +185,24 @@ const CALCULATORS: CalculatorItem[] = [
   },
 ];
 
+function CalculatorMark({ icon, prominent = false }: { icon: string; prominent?: boolean }) {
+  if (icon === "📈") {
+    const size = prominent ? 40 : 28;
+    return (
+      <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="shrink-0">
+        <rect x="3" y="5" width="34" height="30" rx="7" fill="currentColor" opacity="0.14" />
+        <path d="M10 27 L16 20 L22 23 L30 13" fill="none" stroke="#8DC63F" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M24.5 13 H30 V18.5" fill="none" stroke="#8DC63F" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <span className={prominent ? "text-4xl leading-none" : "text-2xl leading-none"}>
+      {icon}
+    </span>
+  );
+}
+
 const CATEGORIES = [
   { id: "all", label: "All" },
   { id: "invest", label: "Invest & grow" },
@@ -312,7 +330,7 @@ export default function CalculatorsHub() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-[220px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:auto-rows-[220px]">
             {filteredCalculators.map((calc) => {
               // Large 2x2 Feature Tile
               if (calc.featured === "large") {
@@ -320,14 +338,14 @@ export default function CalculatorsHub() {
                   <Link
                     key={calc.slug}
                     to={`/calculators/${calc.slug}`}
-                    className="sm:col-span-2 sm:row-span-2 rounded-3xl p-8 bg-gradient-to-br from-[#091540] via-[#0D1E52] to-[#1A3B9F] text-white flex flex-col justify-between shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all group relative overflow-hidden"
+                    className="sm:col-span-2 sm:row-span-2 rounded-3xl p-8 bg-gradient-to-br from-[#091540] via-[#0D1E52] to-[#1A3B9F] text-white flex flex-col justify-between shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all group relative"
                   >
                     <div className="flex justify-between items-start">
                       <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8DC63F] bg-[#8DC63F]/15 border border-[#8DC63F]/30 px-3 py-1 rounded-full">
                         {calc.tag}
                       </span>
-                      <span className="text-4xl opacity-80 group-hover:scale-110 transition-transform">
-                        {calc.icon}
+                      <span className="text-white group-hover:scale-110 transition-transform">
+                        <CalculatorMark icon={calc.icon} prominent />
                       </span>
                     </div>
 
@@ -358,7 +376,7 @@ export default function CalculatorsHub() {
                       <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#8DC63F] bg-[#8DC63F]/15 px-3 py-1 rounded-full">
                         {calc.tag}
                       </span>
-                      <span className="text-2xl">{calc.icon}</span>
+                      <CalculatorMark icon={calc.icon} />
                     </div>
                     <div>
                       <h3 className="font-[var(--fd)] text-2xl font-bold text-white mb-1">
@@ -382,7 +400,9 @@ export default function CalculatorsHub() {
                   to={`/calculators/${calc.slug}`}
                   className="bg-white border border-[rgba(26,59,159,0.12)] rounded-3xl p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group"
                 >
-                  <div className="text-2xl mb-2">{calc.icon}</div>
+                  <div className="mb-2 text-[#091540]">
+                    <CalculatorMark icon={calc.icon} />
+                  </div>
                   <div>
                     <h3 className="font-[var(--fd)] text-lg font-bold text-[#091540] mb-1 group-hover:text-[#1A3B9F] transition-colors">
                       {calc.name}
