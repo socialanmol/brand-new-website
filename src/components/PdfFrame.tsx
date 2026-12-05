@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnnotationMode, getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTask } from "pdfjs-dist";
-import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-
-GlobalWorkerOptions.workerSrc = workerUrl;
+GlobalWorkerOptions.workerSrc = `${import.meta.env.BASE_URL}pdf.worker.min.js`;
 
 type ViewState = "loading" | "ready" | "error";
 
@@ -29,7 +27,7 @@ export default function PdfFrame({ src, label, frameWidth, frameHeight }: { src:
         again = true;
         return;
       }
-      const width = Math.floor(host.clientWidth);
+      const width = Math.floor(host.clientWidth || frame.clientWidth);
       if (width < 40 || Math.abs(width - lastWidth) < 2) return;
       painting = true;
       lastWidth = width;
@@ -114,12 +112,15 @@ export default function PdfFrame({ src, label, frameWidth, frameHeight }: { src:
       style={{ aspectRatio: `${frameWidth} / ${frameHeight}` }}
     >
       <div className="relative h-full overflow-y-auto">
-        {state !== "ready" && (
+        {state === "loading" && (
           <p className="absolute inset-0 z-10 flex items-center justify-center bg-[#e8eef6] px-6 text-center text-sm text-[#4b5563]">
-            {state === "error" ? "This edition could not be opened in the viewer." : "Opening the edition…"}
+            Opening the edition…
           </p>
         )}
-        <div ref={hostRef} className="flex flex-col items-center" />
+        {state === "error" && (
+          <iframe title={label} src={src} className="absolute inset-0 h-full w-full bg-white" />
+        )}
+        <div ref={hostRef} className={state === "error" ? "hidden" : "flex w-full flex-col items-center"} />
       </div>
     </div>
   );
