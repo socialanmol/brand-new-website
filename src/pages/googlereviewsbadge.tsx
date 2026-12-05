@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { SAMPLE_GOOGLE_REVIEWS, type GoogleReviewsData } from "../data/googleReviews";
+import { isTeamReviewer } from "../data/teamReviewers";
 
 interface GoogleReviewsBadgeProps {
   endpoint?: string;
@@ -70,7 +71,7 @@ const GoogleReviewsBadge: React.FC<GoogleReviewsBadgeProps> = ({
   }, [open]);
 
   const shownReviews = data.reviews
-    .filter((review) => review.rating === 5 || review.rating === 4)
+    .filter((review) => (review.rating === 5 || review.rating === 4) && !isTeamReviewer(review.author))
     .sort((left, right) => right.rating - left.rating);
   const pageCount = Math.max(1, Math.ceil(shownReviews.length / PAGE_SIZE));
 
