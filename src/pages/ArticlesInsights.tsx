@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router";
+import financialFoundationCover from "@/imports/financial-foundation-cover.jpg";
 
 interface ArticlePost {
   title: string;
@@ -11,6 +12,7 @@ interface ArticlePost {
   gradient: string;
   href: string;
   external?: boolean;
+  cover?: string;
 }
 
 const ARTICLE_POSTS: ArticlePost[] = [
@@ -21,6 +23,7 @@ const ARTICLE_POSTS: ArticlePost[] = [
     date: "Oct 3, 2023",
     readTime: "6 min read",
     icon: "🧱",
+    cover: financialFoundationCover,
     gradient: "from-[#1A3B9F] to-[#0D1E52]",
     href: "/insights/articles/financial-foundation",
   },
@@ -408,11 +411,19 @@ export default function ArticlesInsights() {
                 <div
                   className={`w-full aspect-[16/10] bg-gradient-to-br ${article.gradient} relative flex items-center justify-center`}
                 >
-                  <span className="absolute top-3.5 left-3.5 bg-black/40 backdrop-blur-md text-[#DFC07A] text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                  {article.cover ? (
+                    <img
+                      src={article.cover}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <span className="text-5xl group-hover:scale-110 transition-transform">
+                      {article.icon}
+                    </span>
+                  )}
+                  <span className="absolute top-3.5 left-3.5 z-10 bg-black/40 backdrop-blur-md text-[#DFC07A] text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
                     {article.catLabel}
-                  </span>
-                  <span className="text-5xl group-hover:scale-110 transition-transform">
-                    {article.icon}
                   </span>
                 </div>
 
