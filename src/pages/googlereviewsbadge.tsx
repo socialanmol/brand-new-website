@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { SAMPLE_GOOGLE_REVIEWS, type GoogleReviewsData } from "../data/googleReviews";
+import { isTeamReviewer } from "../data/teamReviewers";
 
 interface GoogleReviewsBadgeProps {
   endpoint?: string;
@@ -65,7 +66,7 @@ const GoogleReviewsBadge: React.FC<GoogleReviewsBadgeProps> = ({
     };
   }, [open]);
 
-  const top5 = data.reviews.slice(0, 5);
+  const top5 = data.reviews.filter((review) => !isTeamReviewer(review.author)).slice(0, 5);
 
   return (
     <div className="gr-root" ref={rootRef}>
