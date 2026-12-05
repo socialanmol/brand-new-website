@@ -88,6 +88,7 @@ const faqs = [
   ["What exactly does MyAnmol help with?", "Savings, insurance and mutual fund investments — planned together around your goals, from emergency funds to retirement."],
   ["Who is MyAnmol for?", "Indian families and NRIs at every life stage, from first salary to retirement."],
   ["Do you work with NRIs?", "Yes. We guide NRIs on investing in India, including the process and documents involved."],
+  ["Can I meet you online?", "Yes. We meet clients anywhere over video, so you do not have to come to the office. We also run online sessions for organisations."],
   ["Is MyAnmol SEBI/AMFI regulated?", "MyAnmol is operated by Anmol Share Broking Pvt. Ltd., an AMFI-registered mutual fund distributor (ARN 114893)."],
   ["Do I need a large income to start a SIP?", "No. You can start a SIP with as little as ₹500 a month."],
   ["How do you select which mutual funds are right for me?", "We match funds to each goal's time horizon and your risk comfort, choosing across categories on merit and explaining our reasoning."],
