@@ -1,4 +1,5 @@
 import { SAMPLE_GOOGLE_REVIEWS } from "../../../data/googleReviews.ts";
+import { isTeamReviewer } from "../../../data/teamReviewers.ts";
 
 export const revalidate = 3600; // refresh from Google at most once an hour
 
@@ -69,7 +70,7 @@ export async function GET() {
       text: clip(r.text?.text, 2000),
       timeAgo: clip(r.relativePublishTimeDescription, 80),
     }))
-    .filter((review) => review.rating === 5 || review.rating === 4)
+    .filter((review) => (review.rating === 5 || review.rating === 4) && !isTeamReviewer(review.author))
     .sort((a, b) => b.rating - a.rating);
 
   const total = Number(place.userRatingCount);

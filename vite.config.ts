@@ -2,7 +2,33 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { existsSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
+
+const require = createRequire(import.meta.url)
+const pdfWorkerPath = require.resolve('pdfjs-dist/build/pdf.worker.min.mjs')
+const pdfWorkerFileName = 'pdf.worker.min.js'
+
+/** Serve the PDF.js worker as JavaScript. The published host treats .mjs as a download, so the viewer never starts. */
+function pdfWorkerAsJavascript(): Plugin {
+  return {
+    name: 'pdf-worker-as-javascript',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url?.split('?')[0] !== `/${pdfWorkerFileName}`) return next()
+        res.setHeader('Content-Type', 'text/javascript; charset=utf-8')
+        res.end(readFileSync(pdfWorkerPath))
+      })
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: pdfWorkerFileName,
+        source: readFileSync(pdfWorkerPath),
+      })
+    },
+  }
+}
 
 const siteConfigurationPath = path.resolve(__dirname, '.figma/make/site.json')
 const siteConfiguration = existsSync(siteConfigurationPath)
@@ -23,6 +49,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      pdfWorkerAsJavascript(),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),

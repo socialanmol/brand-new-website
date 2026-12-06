@@ -1,8 +1,8 @@
 import { matchPerson } from "./matchName";
-import mohitBajaj from "@/imports/mohit_bajaj.png";
+import mohitBajaj from "@/imports/mohit-bajaj.jpg";
 import maheshBajaj from "@/imports/Mahesh Bajaj.png";
-import sureshBajaj from "@/imports/Suresh Bajaj.png";
-import sandhyaBajaj from "@/imports/Sandhya Bajaj.png";
+import sureshBajaj from "@/imports/suresh-bajaj.jpg";
+import sandhyaBajaj from "@/imports/sandhya-bajaj.jpg";
 import vaibhavi from "@/imports/Vaibhavi.png";
 import karthikeyan from "@/imports/karthikeyan.jpg";
 import yashma from "@/imports/yashma.jpg";
@@ -55,9 +55,9 @@ export const FOUNDERS: TeamMember[] = [
     department: "Founder & Stock Market Expert",
     image: sureshBajaj,
     cropPortrait: true,
-    headTop: 0.148,
-    photoWidth: 1696,
-    photoHeight: 2528,
+    headTop: 0.04,
+    photoWidth: 682,
+    photoHeight: 1024,
     bio: "A seasoned financial and stock market expert known for his sharp market intuition and practical investment approach. With over 40 years of hands-on experience, he brings a dynamic perspective to market movements, combining analytical thinking with real-time decision-making at MyAnmol.",
   },
   {
@@ -76,9 +76,9 @@ export const FOUNDERS: TeamMember[] = [
     department: "Founder & Market Strategy Expert",
     image: sandhyaBajaj,
     cropPortrait: true,
-    headTop: 0.11,
-    photoWidth: 1696,
-    photoHeight: 2528,
+    headTop: 0.02,
+    photoWidth: 682,
+    photoHeight: 1024,
     bio: "With over 15 years of professional experience in Risk Management, Sandhya (Chartered Accountant) brings a distinctive risk-focused and strategic perspective to wealth management. Her corporate journey has shaped her belief that sound decision-making goes beyond identifying risks, it is about understanding what matters most, anticipating uncertainties and building a foundation for long-term success. These principles now guide her approach to helping individuals and families navigate their financial journeys. As Director – Wealth Management, she is passionate about translating the principles of risk management into meaningful financial outcomes by helping clients create wealth, protect their financial well-being and plan confidently for the future. By bringing together wealth creation, financial planning and life risk protection, she strives to make financial security more accessible, purposeful and enduring. Her commitment lies in building lasting client relationships founded on trust, thoughtful guidance and a shared vision of financial well-being.",
   },
 ];
@@ -267,6 +267,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     department: "Chief Executive Officer",
     image: mohitBajaj,
     cropPortrait: true,
+    headTop: 0.03,
+    photoWidth: 682,
+    photoHeight: 1024,
     bio: "Mohit Bajaj is a visionary Chartered Accountant with 19+ years of excellence in the financial services industry, mastering investments, financial planning, portfolio strategy, and risk management. As the driving force behind MyAnmol, he blends sharp insight with a client-first philosophy to deliver transformative financial outcomes. Known for empowering individuals to achieve financial independence, he has impacted countless lives through advisory and nationwide sessions. An All India ranker in the CA program, Mohit is equally passionate about mentoring, having shaped over 300 future professionals with his guidance and leadership.",
   },
   ...FOUNDERS,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
+import financialFoundationCover from '@/imports/financial-foundation-cover.jpg';
 
 export default function BlogPost() {
   const handleDownloadPDF = (e: React.MouseEvent) => {
@@ -32,6 +33,11 @@ export default function BlogPost() {
           <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.14em] text-[#6AA32A] bg-[#EFF8E2] px-3.5 py-1.5 rounded-full">
             Financial Education &bull; MyAnmol Insights
           </span>
+          <img
+            src={financialFoundationCover}
+            alt="Building a Strong Financial Foundation for Your Future"
+            className="w-full rounded-2xl object-cover"
+          />
           <h1 className="font-['Montserrat',sans-serif] text-3xl sm:text-5xl font-bold text-[#091540] leading-tight">
             Building a Resilient Financial Foundation: A Practical Roadmap
           </h1>

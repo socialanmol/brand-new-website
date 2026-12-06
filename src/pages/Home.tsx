@@ -88,6 +88,7 @@ const faqs = [
   ["What exactly does MyAnmol help with?", "Savings, insurance and mutual fund investments — planned together around your goals, from emergency funds to retirement."],
   ["Who is MyAnmol for?", "Indian families and NRIs at every life stage, from first salary to retirement."],
   ["Do you work with NRIs?", "Yes. We guide NRIs on investing in India, including the process and documents involved."],
+  ["Can I meet you online?", "Yes. We meet clients anywhere over video, so you do not have to come to the office. We also run online sessions for organisations."],
   ["Is MyAnmol SEBI/AMFI regulated?", "MyAnmol is operated by Anmol Share Broking Pvt. Ltd., an AMFI-registered mutual fund distributor (ARN 114893)."],
   ["Do I need a large income to start a SIP?", "No. You can start a SIP with as little as ₹500 a month."],
   ["How do you select which mutual funds are right for me?", "We match funds to each goal's time horizon and your risk comfort, choosing across categories on merit and explaining our reasoning."],
@@ -117,6 +118,11 @@ font-family:Montserrat,sans-serif;color:var(--ink);background:var(--bg);line-hei
 .h .btn.wh{background:#fff;border-color:#fff;color:var(--navy)}
 .h .btn:focus-visible,.h summary:focus-visible,.h input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .h .g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:32px}
+.h .seg-grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;align-items:stretch}
+.h .seg{display:flex;flex-direction:column;height:100%}
+.h .seg p{flex:1;margin:8px 0 0}
+.h .seg .btn{margin-top:16px;align-self:flex-start;white-space:nowrap}
+@media (max-width:760px){.h .seg-grid{grid-template-columns:1fr}}
 .h .c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
 .h .dk .c{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
 .h .ic{display:inline-flex;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;font-size:22px;background:rgba(141,198,63,.16);margin-bottom:12px}
@@ -371,18 +377,18 @@ export default function HomePage() {
 
       {/* ONE QUICK QUESTION */}
       <section className="gate dk">
-        <div className="card2" style={{ maxWidth: 860 }}>
+        <div className="card2" style={{ maxWidth: 980 }}>
           <div className="ey">One quick question</div>
           <h2 style={{ fontSize: 28 }}>Does one of these sound like <em>you?</em></h2>
-          <div className="g" style={{ textAlign: "left" }}>
+          <div className="seg-grid" style={{ textAlign: "left" }}>
             {segs.map(([i, t, d, cta, col]) => (
-              <div className="c" key={t} style={{ borderTop: `3px solid ${col}` }}>
+              <div className="c seg" key={t} style={{ borderTop: `3px solid ${col}` }}>
                 <span className="ic">{i}</span><h3>{t}</h3>
                 <p className="m" style={{ fontSize: 14 }}>{d}</p>
                 {t === "None of these" ? (
-                  <button className="btn" type="button" onClick={openGetStarted} style={{ background: col, borderColor: col, color: "#fff", fontSize: 13, padding: "10px 16px" }}>{cta}</button>
+                  <button className="btn" type="button" onClick={openGetStarted} style={{ background: col, borderColor: col, color: "#fff", fontSize: 13, padding: "10px 14px", whiteSpace: "nowrap" }}>{cta}</button>
                 ) : (
-                  <a className="btn" href={t === "Doctors" ? "/solutions/doc" : t === "Women" ? "/she-is-anmol" : t === "NRIs" ? "/solutions/nri" : t === "Armed Forces" ? "/solutions/armed-forces" : t === "Gen Z" ? "/solutions/genz" : "#"} style={{ background: col, borderColor: col, color: "#fff", fontSize: 13, padding: "10px 16px" }}>{cta}</a>
+                  <a className="btn" href={t === "Doctors" ? "/solutions/doc" : t === "Women" ? "/she-is-anmol" : t === "NRIs" ? "/solutions/nri" : t === "Armed Forces" ? "/solutions/armed-forces" : t === "Gen Z" ? "/solutions/genz" : "#"} style={{ background: col, borderColor: col, color: "#fff", fontSize: 13, padding: "10px 14px", whiteSpace: "nowrap" }}>{cta}</a>
                 )}
               </div>
             ))}
