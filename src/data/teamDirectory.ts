@@ -1,7 +1,7 @@
 import { matchPerson } from "./matchName";
 import mohitBajaj from "@/imports/mohit-bajaj.jpg";
 import maheshBajaj from "@/imports/Mahesh Bajaj.png";
-import sureshBajaj from "@/imports/Suresh Bajaj.png";
+import sureshBajaj from "@/imports/suresh-bajaj.jpg";
 import sandhyaBajaj from "@/imports/sandhya-bajaj.jpg";
 import vaibhavi from "@/imports/Vaibhavi.png";
 import karthikeyan from "@/imports/karthikeyan.jpg";
@@ -55,9 +55,9 @@ export const FOUNDERS: TeamMember[] = [
     department: "Founder & Stock Market Expert",
     image: sureshBajaj,
     cropPortrait: true,
-    headTop: 0.148,
-    photoWidth: 1696,
-    photoHeight: 2528,
+    headTop: 0.04,
+    photoWidth: 682,
+    photoHeight: 1024,
     bio: "A seasoned financial and stock market expert known for his sharp market intuition and practical investment approach. With over 40 years of hands-on experience, he brings a dynamic perspective to market movements, combining analytical thinking with real-time decision-making at MyAnmol.",
   },
   {
