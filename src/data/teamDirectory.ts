@@ -1,5 +1,5 @@
 import { matchPerson } from "./matchName";
-import mohitBajaj from "@/imports/mohit_bajaj.png";
+import mohitBajaj from "@/imports/mohit-bajaj.jpg";
 import maheshBajaj from "@/imports/Mahesh Bajaj.png";
 import sureshBajaj from "@/imports/Suresh Bajaj.png";
 import sandhyaBajaj from "@/imports/sandhya-bajaj.jpg";
@@ -267,6 +267,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     department: "Chief Executive Officer",
     image: mohitBajaj,
     cropPortrait: true,
+    headTop: 0.03,
+    photoWidth: 682,
+    photoHeight: 1024,
     bio: "Mohit Bajaj is a visionary Chartered Accountant with 19+ years of excellence in the financial services industry, mastering investments, financial planning, portfolio strategy, and risk management. As the driving force behind MyAnmol, he blends sharp insight with a client-first philosophy to deliver transformative financial outcomes. Known for empowering individuals to achieve financial independence, he has impacted countless lives through advisory and nationwide sessions. An All India ranker in the CA program, Mohit is equally passionate about mentoring, having shaped over 300 future professionals with his guidance and leadership.",
   },
   ...FOUNDERS,

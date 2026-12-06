@@ -89,8 +89,9 @@ export default function OurTeam() {
               <img
                 src={mohitBajaj}
                 alt="Mohit Bajaj"
-                className="absolute left-1/2 h-[128%] w-auto max-w-none"
-                style={{ top: "3mm", transform: "translate(-50%, -12.1%)" }}
+                width={682}
+                height={1024}
+                className="absolute inset-0 h-full w-full object-cover object-top"
               />
             </div>
             <div className="p-8 sm:p-12 flex flex-col justify-center">
